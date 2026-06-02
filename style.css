@@ -1,0 +1,902 @@
+/* ==========================================
+   1. CONFIGURACIÓN GENERAL Y BASE
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Fondo gris verdoso sutil detrás de la simulación móvil */
+body {
+    background-color: #f0f4f1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ==========================================
+   2. PANTALLAS BLANCAS (Bienvenida y Formulario)
+   ========================================== */
+.welcome-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: #ffffff;
+    border-radius: 35px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    padding: 32px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Título superior "Smart Healthy" */
+.brand-title {
+    font-size: 32px;
+    color: #112233; 
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* Caja contenedora para la imagen del logo */
+.logo-box {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 28px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app-logo {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 28px;
+}
+
+.welcome-heading {
+    font-size: 22px;
+    color: #112233;
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding: 0 10px;
+}
+
+.welcome-description {
+    font-size: 14px;
+    color: #556677;
+    line-height: 1.5;
+    margin-bottom: 36px;
+    padding: 0 15px;
+}
+
+/* ==========================================
+   3. BOTONES Y COMPONENTES DE AUTENTICACIÓN
+   ========================================== */
+.auth-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.btn-login {
+    width: 100%;
+    background-color: #00aa44; 
+    color: #ffffff;
+    border: none;
+    padding: 16px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 170, 68, 0.2);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-login:hover {
+    background-color: #008833;
+}
+
+.btn-login:active {
+    transform: scale(0.98);
+}
+
+.btn-register {
+    width: 100%;
+    background-color: #ffffff;
+    color: #00aa44;
+    border: 2px solid #00aa44;
+    padding: 14px; 
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-register:hover {
+    background-color: #00aa44;
+    color: #ffffff;
+}
+
+/* Formulario */
+.form-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 24px;
+    position: relative;
+    justify-content: center;
+}
+
+.back-icon {
+    position: absolute;
+    left: 0;
+    font-size: 20px;
+    color: #556677;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.back-icon:hover {
+    color: #00aa44;
+}
+
+.login-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #112233;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 16px;
+    color: #a5d6a7; 
+    font-size: 16px;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 14px 16px 14px 44px; 
+    border: 2px solid #eef2f6;
+    border-radius: 16px;
+    font-size: 15px;
+    outline: none;
+    background-color: #f9fbf9;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.input-with-icon input:focus {
+    border-color: #00aa44;
+    background-color: #ffffff;
+}
+
+/* ==========================================
+   4. PANTALLA PRINCIPAL DE CONTROL (Verde)
+   ========================================== */
+.app-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: #2e7d32; /* Verde oficial de Smart Healthy */
+    border-radius: 35px;
+    box-shadow: 0 15px 35px rgba(27, 94, 32, 0.2); 
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Evita que las tarjetas rompan el celular hacia afuera */
+}
+
+.tracking-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+    width: 100%;
+}
+
+/* Bloques individuales internos */
+.card {
+    background-color: #e8f5e9; 
+    border: 1px solid #c8e6c9; 
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+}
+
+.progress-card {
+    cursor: pointer;
+}
+
+.progress-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15), 0 10px 10px rgba(0, 0, 0, 0.08);
+    background-color: #f1f8e9; 
+}
+
+.card h3 {
+    font-size: 16px;
+    color: #1b5e20; 
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+/* Elementos de Iconos Interactivos */
+.icon-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.track-btn, .add-btn {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 32px; 
+    transition: transform 0.2s, filter 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.track-btn:hover, .add-btn:hover {
+    transform: scale(1.15);
+}
+
+/* Estados Apagados de Iconos */
+.water-color, .calorie-color { 
+    color: #a5d6a7; 
+} 
+
+/* Estados Encendidos al dar click */
+.water-color.active { 
+    color: #1e88e5; 
+    filter: drop-shadow(0 2px 4px rgba(30, 136, 229, 0.4));
+}
+
+.calorie-color.active { 
+    color: #e64a19; 
+    filter: drop-shadow(0 2px 4px rgba(230, 74, 25, 0.4));
+}
+
+.add-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #c8e6c9; 
+    border-radius: 50%;
+    font-size: 18px;
+    color: #2e7d32;
+}
+
+/* Barras de progreso */
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.progress-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1b5e20;
+}
+
+.progress-values {
+    font-size: 14px;
+    color: #388e3c;
+    font-weight: 600;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 12px;
+    background-color: #c8e6c9; 
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cal-bg { background-color: #e64a19; } 
+.water-bg { background-color: #1e88e5; } 
+
+/* ==========================================
+   5. VENTANAS EMERGENTES (MODALES)
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-box {
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-box {
+    transform: scale(1);
+}
+
+.modal-box h4 {
+    font-size: 18px;
+    color: #1b5e20;
+    margin-bottom: 16px;
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.input-container input {
+    width: 110px;
+    padding: 10px;
+    border: 2px solid #a5d6a7;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+}
+
+.input-container input:focus {
+    border-color: #2e7d32;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+.btn-confirm {
+    background-color: #2e7d32;
+    color: white;
+}
+
+/* ==========================================
+   6. BARRA DE NAVEGACIÓN INFERIOR (CORREGIDA)
+   ========================================== */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #ffffff;
+    border-top: 1px solid #eef2f6;
+    padding: 14px 0;
+    margin-top: auto; /* Empuja la barra al fondo del contenedor móvil */
+    width: calc(100% + 48px); /* Expande de forma segura sin romper la caja */
+    margin-left: -24px;  
+    margin-bottom: -24px;
+    border-bottom-left-radius: 35px;  
+    border-bottom-right-radius: 35px;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #64748b; 
+    cursor: pointer;
+    flex: 1;
+    transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.nav-item i {
+    font-size: 20px;
+}
+
+.nav-item span {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nav-item.active {
+    color: #00aa44; 
+}
+
+.nav-item:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================
+   7. INTERFAZ GRÁFICA DEL CHATBOT
+   ========================================== */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 400px; /* Altura perfecta para encajar dentro del contenedor móvil */
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Cabecera interna del chat */
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background-color: #e8f5e9;
+    border-bottom: 1px solid #c8e6c9;
+}
+
+.bot-avatar {
+    width: 38px;
+    height: 38px;
+    background-color: #2e7d32;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.chat-header-info h4 {
+    font-size: 14px;
+    color: #1b5e20;
+    font-weight: 700;
+    text-align: left; /* CORRECCIÓN: Alineación a la izquierda */
+}
+
+.chat-header-info span {
+    font-size: 11px;
+    color: #388e3c;
+    font-weight: 500;
+    display: block;
+    text-align: left;
+}
+
+/* Historial de conversación */
+.chat-messages {
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto; 
+    background-color: #f8faf8;
+}
+
+/* Estilo base de los globos de texto */
+.message {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+/* Globo del Bot (Izquierda - Verde Claro) */
+.bot-message {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    align-self: flex-start;
+    border-top-left-radius: 4px;
+    text-align: left; /* CORRECCIÓN: Evita heredar centrados */
+}
+
+/* Globo del Usuario (Derecha - Verde Inteligente) */
+.user-message {
+    background-color: #2e7d32;
+    color: #ffffff;
+    align-self: flex-end;
+    border-top-right-radius: 4px;
+    text-align: left;
+}
+
+/* Área de escritura inferior */
+.chat-input-area {
+    display: flex;
+    padding: 12px;
+    background-color: #ffffff;
+    border-top: 1px solid #eef2f6;
+    gap: 8px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 24px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.chat-input-area input:focus {
+    border-color: #2e7d32;
+}
+
+.btn-send-msg {
+    width: 42px;
+    height: 42px;
+    background-color: #2e7d32;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-send-msg:hover {
+    background-color: #1b5e20;
+}
+
+.btn-send-msg:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================
+   8. ESTILOS DEL PLANIFICADOR SEMANAL (NUEVO)
+   ========================================== */
+.day-box {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 16px;
+    border: 1px solid #eef2f6;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e8f5e9;
+    margin: -16px -16px 4px -16px;
+    padding: 12px 16px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom: 1px solid #c8e6c9;
+}
+
+.day-header h4 { font-size: 16px; color: #1b5e20; font-weight: 700; }
+.day-header span { font-size: 12px; color: #388e3c; }
+.day-total { font-size: 14px; font-weight: 600; color: #388e3c; }
+
+/* Items de comida interna */
+.meal-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #f1f5f9;
+}
+
+.meal-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Colores suaves de tu mockup */
+.meal-badge.desayuno { background-color: #fef08a; color: #854d0e; }
+.meal-badge.almuerzo { background-color: #dbeafe; color: #1e40af; }
+.meal-badge.cena { background-color: #f3e8ff; color: #6b21a8; }
+
+.meal-info { flex: 1; text-align: left; }
+.meal-info h5 { font-size: 14px; color: #334155; font-weight: 600; }
+.meal-info span { font-size: 12px; color: #64748b; }
+
+.btn-delete-meal {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-size: 15px;
+    padding: 6px;
+    transition: transform 0.1s;
+}
+.btn-delete-meal:hover { transform: scale(1.15); }
+
+/* Botón Agregar Comida */
+.btn-add-meal-trigger {
+    background: none;
+    border: 2px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 12px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+    margin-top: 4px;
+}
+.btn-add-meal-trigger:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+}
+/* ==========================================
+   9. INTERFAZ GRÁFICA DE RECETAS POR OBJETIVO
+   ========================================== */
+.recipe-goal-card {
+    background-color: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+    width: 100%;
+}
+
+/* Cabeceras de Tarjetas */
+.recipe-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    color: #ffffff;
+}
+
+/* Círculos contenedores para los iconos */
+.recipe-icon-circle {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+}
+
+.recipe-header-text {
+    text-align: left;
+}
+
+.recipe-header-text h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.recipe-header-text span {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Gradientes Únicos por Categoría */
+.bg-gradient-gym {
+    background: linear-gradient(135deg, #ff6b00, #ff2a2a); /* Naranja a Rojo de tu mockup */
+}
+
+.bg-gradient-vegan {
+    background: linear-gradient(135deg, #00c6ff, #0072ff) !important; /* Reemplazable por verde si prefieres nativo: linear-gradient(135deg, #00b044, #00aa44) */
+    background: linear-gradient(135deg, #00b04c, #00aa44) !important; /* El verde exacto de tu mockup */
+}
+
+.bg-gradient-students {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed); /* Azul a Morado elegante */
+}
+
+/* Cuerpos de Tarjetas y Tags destacados */
+.recipe-card-body {
+    padding: 16px 20px 20px 20px;
+    text-align: left;
+}
+
+.recipe-card-body h5 {
+    font-size: 13px;
+    color: #1e293b;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.recipe-tags-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.recipe-tag {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Colores suaves para los botones/tags de cada sección */
+.recipe-tag.tag-gym {
+    background-color: #ffeedd;
+    color: #d94600;
+}
+
+.recipe-tag.tag-vegan {
+    background-color: #e6f9ed;
+    color: #008736;
+}
+
+.recipe-tag.tag-students {
+    background-color: #eef2ff;
+    color: #4338ca;
+}
+/* ==========================================
+   10. DETALLE DE TARJETAS DE RECETAS (MOCKUP)
+   ========================================== */
+.detailed-recipe-header {
+    background-color: #008736; /* El verde bandera exacto de tu imagen */
+    margin: -24px -24px 16px -24px;
+    padding: 20px 24px;
+    text-align: left;
+}
+
+.recipe-detail-card {
+    background-color: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-img-box {
+    width: 100%;
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+}
+
+.recipe-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Insignia "Fácil" flotando sobre la foto */
+.recipe-difficulty-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background-color: #e6f9ed;
+    color: #00aa44;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Cuerpo de la tarjeta de información */
+.recipe-detail-body {
+    padding: 16px 20px;
+    text-align: left;
+}
+
+.recipe-detail-body h4 {
+    font-size: 16px;
+    color: #112233;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.recipe-detail-body p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+/* Fila de Metadatos (Tiempos, calorías, porciones) */
+.recipe-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    border-top: 1px dashed #f1f5f9;
+    padding-top: 12px;
+}
+
+.recipe-meta-row i {
+    color: #94a3b8;
+    margin-right: 4px;
+}
+
+/* Botón verde de acción inferior */
+.btn-view-full-recipe {
+    width: 100%;
+    background-color: #00aa44; /* Verde brillante del mockup */
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-view-full-recipe:hover {
+    background-color: #008736;
+}

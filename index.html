@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Healthy - Panel Principal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="welcome-container" id="welcome-screen">
+        <h1 class="brand-title">Smart Healthy</h1>
+        
+        <div class="logo-box">
+            <img src="C:\Users\henry\OneDrive\Imágenes\Screenshots\logo app.png" alt="Smart Healthy" class="app-logo">
+        </div>
+
+        <h2 class="welcome-heading">Tu app nutricional inteligente</h2>
+        <p class="welcome-description">
+            Recetas personalizadas, planes de comidas y consejos nutricionales 
+        </p>
+
+        <div class="auth-buttons">
+            <button class="btn-login" onclick="showLoginForm()">Iniciar Sesión</button>
+            <button class="btn-register">Registrarse</button>
+        </div>
+    </div>
+
+    <div class="welcome-container" id="login-form-screen" style="display: none;">
+        <h1 class="brand-title">Smart Healthy</h1>
+        
+        <div class="logo-box">
+            <img src="C:\Users\henry\OneDrive\Imágenes\Screenshots\logo app.png" alt="Smart Healthy" class="app-logo">
+        </div>
+
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <div class="input-field">
+                <label for="login-email">Correo Electrónico</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="ejemplo@email.com" required>
+                </div>
+            </div>
+
+            <div class="input-field">
+                <label for="login-password">Contraseña / PIN</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login" style="margin-top: 20px;">Entrar a la App</button>
+        </form>
+    </div>
+
+    <div class="app-container" id="main-app" style="display: none;">
+        
+        <div class="tracking-section" id="app-content">
+            
+            <div class="card">
+                <h3>Hidratación</h3>
+                <div class="icon-group" id="water-icons">
+                    <button class="track-btn water-color" onclick="openModal('water')"><i class="fas fa-glass-water"></i></button>
+                    <button class="track-btn water-color" onclick="openModal('water')"><i class="fas fa-glass-water"></i></button>
+                    <button class="track-btn water-color" onclick="openModal('water')"><i class="fas fa-glass-water"></i></button>
+                    <button class="add-btn" onclick="openModal('water')"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Comidas del Día</h3>
+                <div class="icon-group" id="calorie-icons">
+                    <button class="track-btn calorie-color" onclick="openModal('calories')"><i class="fas fa-fire"></i></button>
+                    <button class="track-btn calorie-color" onclick="openModal('calories')"><i class="fas fa-fire"></i></button>
+                    <button class="track-btn calorie-color" onclick="openModal('calories')"><i class="fas fa-fire"></i></button>
+                    <button class="add-btn" onclick="openModal('calories')"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="card progress-card" onclick="openGoalModal('calories')">
+                <div class="progress-info">
+                    <span class="progress-title">Progreso Calorías</span>
+                    <span class="progress-values" id="cal-text">0 / 2000 kcal</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill cal-bg" id="cal-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="card progress-card" onclick="openGoalModal('water')">
+                <div class="progress-info">
+                    <span class="progress-title">Progreso Agua</span>
+                    <span class="progress-values" id="water-text">0.0L / 2.0L</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill water-bg" id="water-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="navigateTo('home', this)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('chat', this)">
+                <i class="far fa-comment-dots"></i>
+                <span>Chat</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('planificador', this)">
+                <i class="far fa-calendar-alt"></i>
+                <span>Planificador</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('recetas', this)">
+                <i class="fas fa-cookie-bite"></i>
+                <span>Recetas</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('perfil', this)">
+                <i class="far fa-user"></i>
+                <span>Perfil</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <div class="modal-overlay" id="consume-modal">
+        <div class="modal-box">
+            <h4 id="modal-title">Registrar Entrada</h4>
+            <div class="input-container">
+                <input type="number" id="consume-input" min="0" step="any" placeholder="0">
+                <span id="modal-unit"></span>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                <button class="btn-confirm" onclick="saveConsume()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="goal-modal">
+        <div class="modal-box">
+            <h4 id="goal-modal-title">Configurar Meta Diaria</h4>
+            <div class="input-container">
+                <input type="number" id="goal-input" min="1" placeholder="0">
+                <span id="goal-modal-unit"></span>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeGoalModal()">Cancelar</button>
+                <button class="btn-confirm" onclick="saveGoal()">Establecer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="add-meal-modal">
+        <div class="modal-box" style="text-align: left; max-width: 400px; background-color: #ffffff;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="font-size: 18px; color: #112233; font-weight: 700; margin: 0;">Agregar Comida</h3>
+                <i class="fas fa-times" onclick="closeAddMealModal()" style="cursor: pointer; color: #64748b; font-size: 18px;"></i>
+            </div>
+
+            <div class="planner-field" style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px;">Tipo de Alimento</label>
+                <select id="planner-meal-type" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 15px; outline: none; background-color: #ffffff;">
+                    <option value="Proteína">🍗 Proteína (Pollo, Carne, Salmón)</option>
+                    <option value="Carbohidrato">🍚 Carbohidrato (Arroz, Avena, Tostadas)</option>
+                    <option value="Vegetal">🥗 Vegetal / Verdura (Espinaca, Ensalada)</option>
+                </select>
+            </div>
+
+            <div class="planner-field" style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px;">Nombre del Platillo</label>
+                <input type="text" id="planner-meal-name" placeholder="Ej: Pechuga a la plancha" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 15px; outline: none;">
+            </div>
+
+            <div class="planner-field" style="margin-bottom: 24px;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px;">Peso de la Porción (en gramos)</label>
+                <input type="number" id="planner-meal-weight" placeholder="Ej: 150" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 15px; outline: none;">
+            </div>
+
+            <div class="modal-buttons" style="display: flex; gap: 12px;">
+                <button class="btn-cancel" onclick="closeAddMealModal()" style="border-radius: 14px; padding: 14px; flex: 1;">Cancelar</button>
+                <button class="btn-confirm" onclick="saveNewMeal()" style="background-color: #72c194; color: white; border-radius: 14px; padding: 14px; flex: 1; border: none; font-weight: 600; cursor: pointer;">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
